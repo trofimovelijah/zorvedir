@@ -1,0 +1,26 @@
+/* Светлая тема: белый фон, чёрный хедер, зелёный акцент */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #0d0d0d;
+  --md-primary-fg-color--light: #2b2b2b;
+  --md-primary-fg-color--dark: #000000;
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: #d9d9d9;
+  --md-accent-fg-color: #0a7a3d;
+  --md-default-fg-color: #141414;
+  --md-typeset-color: #141414;
+  --md-typeset-a-color: #0a7a3d;
+}
+
+/* Тёмная тема: почти чёрный фон, светло-зелёный акцент */
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #0d0d0d;
+  --md-primary-fg-color--light: #2b2b2b;
+  --md-primary-fg-color--dark: #000000;
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: #d9d9d9;
+  --md-accent-fg-color: #3ddc84;
+  --md-default-bg-color: #121212;
+  --md-default-fg-color: #ececec;
+  --md-typeset-color: #ececec;
+  --md-typeset-a-color: #3ddc84;
+}
