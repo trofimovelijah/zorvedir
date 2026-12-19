@@ -1,0 +1,31 @@
+# сборка сайта
+name: stage/build
+on:
+  workflow_call:
+
+jobs:
+  mkdocs-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # mermaid-cli для сборочного рендера диаграмм (плагин mkdocs-mermaid-to-svg).
+      # Версия зафиксирована: раскладка диаграмм меняется между мажорами mermaid.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      # PUPPETEER_SKIP_DOWNLOAD: браузер puppeteer не качаем — используется Chrome раннера.
+      - run: npm install --prefix "$HOME/.mermaid-tools" @mermaid-js/mermaid-cli@12.2.0
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: '1'
+      - run: echo "$HOME/.mermaid-tools/node_modules/.bin" >> "$GITHUB_PATH"
+      - run: pip install -r requirements-docs.txt
+      # MERMAID_BUILD_RENDER включает рендер диаграмм в SVG при сборке.
+      - run: mkdocs build --strict
+        env:
+          MERMAID_BUILD_RENDER: '1'
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
