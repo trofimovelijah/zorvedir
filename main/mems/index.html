@@ -23,7 +23,7 @@
     
     
       
-        <title>Mems - Zorvedir - детектор аномалий</title>
+        <title>Команды для работы с агентом - Zorvedir - детектор аномалий</title>
       
     
     
@@ -75,6 +75,11 @@
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
       
+        
+        <a href="#_1" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
     </div>
     <div data-md-component="announce">
       
@@ -109,7 +114,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Mems
+              Команды для работы с агентом
             
           </span>
         </div>
@@ -1253,6 +1258,8 @@
   
   
   
+    
+  
   
 </nav>
                   </div>
@@ -1269,8 +1276,7 @@
 
 
 
-  <h1>Mems</h1>
-
+<h1 id="_1">Команды для работы с агентом<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
 <ul>
 <li><code>grill-me</code> — запускает интервью, чтобы проверить план или архитектурную идею до её согласования. Подходит, когда есть конкретная гипотеза и нужно разобрать её слабые места по одному вопросу за раз.</li>
 <li>
@@ -1335,6 +1341,36 @@
 </li>
 <li>Пример: «Проверь готовность <code>explain-anomaly-on-demand</code> к архивации: задачи закрыты, результаты тестов зафиксированы, приёмка подтверждена, статус синхронизации понятен. Перечисли замечания, если они есть. Архивируй только после моего подтверждения».</li>
 </ul>
+<h1 id="grill-openspec">Процесс работы с агентом: <code>grill*</code> + <code>OpenSpec</code><a class="headerlink" href="#grill-openspec" title="Permanent link">&para;</a></h1>
+<p>В проекте <code>zorvedir</code> этап исследования (<code>openspec-explore</code>) замещён навыками <code>grill*</code>.</p>
+<p><img alt="Mermaid Diagram" src="../assets/mermaid/mems_mermaid_0_f2259d18.svg" /></p>
+<h2 id="_2">Пошаговая последовательность<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Старт задачи</strong> — сформулировать проблему, ID требования (<code>FR/NFR/ORG-*</code>) или вопрос из <code>question.md</code>.</li>
+<li><strong>Этап исследования (вместо <code>openspec-explore</code>)</strong>:</li>
+<li><code>grill-me</code> — если нужно прояснить идею или границы MVP/SaaS.</li>
+<li><code>grill-with-docs</code> — если нужно свериться с <code>docs/arc42/</code>, <code>docs/adr/</code> и глоссарием.</li>
+<li><code>grilling</code> — если нужно проверить уже готовый черновик требования или контракта.</li>
+<li><strong>Точка передачи контекста</strong> — попросить агента выдать краткую сводку решений, допущений и ограничений.</li>
+<li><strong>Шлюз «Документация»</strong> — если затронута архитектура, термин или требование, зафиксировать решение в <code>docs/</code> до запуска кода.</li>
+<li><strong>Планирование (<code>openspec-propose</code>)</strong> — передать сводку решений агенту, чтобы он создал пакет change (<code>proposal</code>, <code>design</code>, дельта-спеки, <code>tasks</code>). Код на этом шаге не меняется.</li>
+<li><strong>Шлюз «Ревью плана»</strong>:</li>
+<li>есть замечания → <code>openspec-update-change</code> → повторное ревью;</li>
+<li>согласовано → переход к реализации.</li>
+<li><strong>Реализация (<code>openspec-apply-change</code>)</strong> — выполнить конкретный срез из <code>tasks</code> на синтетических данных, получить <code>diff</code> и вывод тестов.</li>
+<li><strong>Шлюз «Ревью результата»</strong>:</li>
+<li>найден дефект в коде → возврат в <code>openspec-apply-change</code>;</li>
+<li>изменился план или границы → возврат в <code>openspec-update-change</code>;</li>
+<li>всё принято → переход к закрытию.</li>
+<li><strong>Закрытие</strong>:</li>
+<li><code>openspec-sync-specs</code> — обновить основные спецификации <code>openspec/specs/</code> (не заменяет обновление <code>docs/arc42/</code> и <code>docs/adr/</code>).</li>
+<li><code>openspec-archive-change</code> — перенести change в архив после подтверждения приёмки.</li>
+</ol>
+<h2 id="_3">Служебные команды вне цикла<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>openspec</code> — использовать отдельно для настройки или правки <code>openspec/config.yaml</code>.</li>
+<li><code>git-guardrails-claude-code</code> — не участвует в цикле DSH; относится только к настройке хуков для Claude Code.</li>
+</ul>
 
 
 
@@ -1355,7 +1391,7 @@
     <span class="md-icon" title="Последнее обновление">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="26 декабря 2026 г. 19:22:17 UTC">26 декабря 2026 г.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="26 декабря 2026 г. 20:00:27 UTC">26 декабря 2026 г.</span>
   </span>
 
     
