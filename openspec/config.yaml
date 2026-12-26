@@ -1,6 +1,14 @@
 schema: spec-driven
 skillsScope: project
 
+context: |
+  Проект «Зорведир-Стриж» (2G/4G радиосигналы, детектирование аномалий, SaaS-цель / локальный MVP).
+  Источник истины по архитектуре: docs/arc42/, docs/adr/, глоссарий.
+  Исследование и уточнение требований выполняются через grill* (grill-me / grill-with-docs / grilling);
+  openspec-explore не используется.
+  В каждом change обязательно указывать ID требования (FR/NFR/ORG-*) и ссылки на arc42/ADR.
+  Реальные логи, pcap, IMSI, MSISDN, IMEI, IP, TEID, геолокация и секреты запрещены.
+
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.
 # Include constraints an agent cannot infer by reading the code.
