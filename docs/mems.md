@@ -95,3 +95,6 @@ flowchart TD
 - `openspec` — использовать отдельно для настройки или правки `openspec/config.yaml`.
 - `git-guardrails-claude-code` — не участвует в цикле DSH; относится только к настройке хуков для Claude Code.
 
+
+
+
