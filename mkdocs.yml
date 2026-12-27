@@ -106,6 +106,7 @@ nav:
   - ADR:
       - Статусы и правила: adr/README.md
       - ADR-01. Выбор архитектурного стиля: adr/ADR-01-architecture-style.md
+      - ADR-02. Границы контейнеров и переход к компонентам: adr/ADR-02-container-boundaries.md
       - ADR-0N. Образец: adr/ADR-0N-template.md
   - Исследования:
       - Паспорт отчёта: research/index.md
