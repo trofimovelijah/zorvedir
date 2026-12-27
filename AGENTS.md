@@ -16,3 +16,23 @@
    Ограничивать выполнение конкретным вертикальным срезом и подтверждать результат diff и тестами.
 5. Закрытие: `openspec-sync-specs` обновляет только `openspec/specs/` (не arc42/ADR).
    `openspec-archive-change` выполняется после приёмки человеком.
+
+## Формат коммитов (Conventional Commits + OpenSpec)
+
+После завершения этапа агент НЕ выполняет `git commit` и `git push` без явного
+разрешения пользователя, но обязан предложить готовое сообщение коммита по шаблону:
+
+<type>(<scope>): <краткое описание в повелительном наклонении>
+
+<опционально: 1 строка сути изменения, без пересказа diff>
+
+OpenSpec-Change: <change-id>
+OpenSpec-Stage: <propose | update | apply | sync | archive>
+Req: <FR/NFR/ORG-... или N/A>
+ADR: <ADR-NNNN или N/A>
+
+Типы по этапам:
+- Фиксация итогов grill* в docs/: `docs(adr|arc42|glossary|research): ...`
+- openspec-propose / update / archive: `chore(openspec): ...`
+- openspec-apply-change: `feat|fix|test(<module>): ...`
+- openspec-sync-specs: `docs(specs): ...`

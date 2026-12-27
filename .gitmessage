@@ -1,0 +1,9 @@
+<type>(<scope>): <краткое описание>
+
+# type: feat | fix | docs | test | chore | refactor
+# scope: openspec | specs | adr | arc42 | glossary | research | <имя модуля>
+
+OpenSpec-Change: 
+OpenSpec-Stage: propose | update | apply | sync | archive
+Req: 
+ADR: 
