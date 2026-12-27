@@ -17,7 +17,15 @@
          <lastmod>2026-12-27</lastmod>
     </url>
     <url>
-         <loc>https://trofimovelijah.github.io/arc42_template/main/adr/ADR-0001-template/</loc>
+         <loc>https://trofimovelijah.github.io/arc42_template/main/adr/ADR-01-architecture-style/</loc>
+         <lastmod>2026-12-27</lastmod>
+    </url>
+    <url>
+         <loc>https://trofimovelijah.github.io/arc42_template/main/adr/ADR-02-container-boundaries/</loc>
+         <lastmod>2026-12-27</lastmod>
+    </url>
+    <url>
+         <loc>https://trofimovelijah.github.io/arc42_template/main/adr/ADR-0N-template/</loc>
          <lastmod>2026-12-27</lastmod>
     </url>
     <url>
