@@ -105,7 +105,8 @@ nav:
       - 12. Глоссарий: arc42/12-glossary.md
   - ADR:
       - Статусы и правила: adr/README.md
-      - ADR-0001. Образец: adr/ADR-0001-template.md
+      - ADR-01. Выбор архитектурного стиля: adr/ADR-01-architecture-style.md
+      - ADR-0N. Образец: adr/ADR-0N-template.md
   - Исследования:
       - Паспорт отчёта: research/index.md
       - 1. Резюме: research/01-summary.md

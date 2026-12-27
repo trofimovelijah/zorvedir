@@ -29,7 +29,7 @@
 OpenSpec-Change: <change-id>
 OpenSpec-Stage: <propose | update | apply | sync | archive>
 Req: <FR/NFR/ORG-... или N/A>
-ADR: <ADR-NNNN или N/A>
+ADR: <ADR-NN или N/A>
 
 Типы по этапам:
 - Фиксация итогов grill* в docs/: `docs(adr|arc42|glossary|research): ...`

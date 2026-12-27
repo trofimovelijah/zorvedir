@@ -12,7 +12,7 @@ from pathlib import Path
 
 STATUSES = {"proposed", "accepted", "rejected", "superseded"}
 REQUIRED_SECTIONS = ["Контекст", "Варианты", "Решение", "Последствия"]
-H1_RE = re.compile(r"^#\s+ADR-\d{4}\.\s+\S")
+H1_RE = re.compile(r"^#\s+ADR-(?:\d{2}|0N)\.\s+\S")
 STATUS_RE = re.compile(r"^Статус:\s*`([^`]+)`")
 H2_RE = re.compile(r"^##\s+(.+?)\s*$")
 FENCE_RE = re.compile(r"^\s*(```|~~~)")
@@ -22,7 +22,7 @@ def check(path: Path) -> list[str]:
     errors: list[str] = []
     lines = path.read_text(encoding="utf-8").splitlines()
     if not any(H1_RE.match(x) for x in lines):
-        errors.append(f"{path}: нет заголовка вида «# ADR-NNNN. Название»")
+        errors.append(f"{path}: нет заголовка вида «# ADR-NN. Название»")
     status = None
     sections: list[str] = []
     in_fence = False
@@ -43,7 +43,7 @@ def check(path: Path) -> list[str]:
     elif status not in STATUSES:
         errors.append(f"{path}: недопустимый статус «{status}» (допустимо: {', '.join(sorted(STATUSES))})")
     elif status == "superseded" and not any(x.startswith("Заменён на:") for x in lines):
-        errors.append(f"{path}: для superseded нужна строка «Заменён на: ADR-NNNN»")
+        errors.append(f"{path}: для superseded нужна строка «Заменён на: ADR-NN»")
     for name in REQUIRED_SECTIONS:
         if name not in sections:
             errors.append(f"{path}: нет обязательной секции «## {name}»")
