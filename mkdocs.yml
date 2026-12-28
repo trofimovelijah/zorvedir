@@ -11,6 +11,8 @@ exclude_docs: |
 
 theme:
   name: material
+  logo: assets/images/logo.png
+  favicon: assets/images/favicon.png
   language: ru
   palette:
     - media: "(prefers-color-scheme: light)"
