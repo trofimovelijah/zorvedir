@@ -7,4 +7,5 @@
 | [ADR-01](../adr/ADR-01-architecture-style.md)   | Выбор архитектурного стиля                  | `accepted` | 2026-12-27 |
 | [ADR-02](../adr/ADR-02-container-boundaries.md) | Границы контейнеров и переход к компонентам | `accepted` | 2026-12-27 |
 | [ADR-03](../adr/ADR-03-api-and-events.md)       | Контракты интеграций: API и события         | `accepted` | 2026-12-30 |
+| [ADR-04](../adr/ADR-04-models-rupor-vector-search.md) | Роли моделей, шлюз «Рупор» и векторный поиск | `accepted` | 2026-12-31 |
 | [ADR-0N](../adr/ADR-0N-template.md)             | Образец формата записи                      | `proposed` | ГГГГ-ММ-ДД |

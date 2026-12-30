@@ -110,6 +110,7 @@ nav:
       - ADR-01. Выбор архитектурного стиля: adr/ADR-01-architecture-style.md
       - ADR-02. Границы контейнеров и переход к компонентам: adr/ADR-02-container-boundaries.md
       - "ADR-03. Контракты интеграций: API и события": adr/ADR-03-api-and-events.md
+      - "ADR-04. Роли моделей, шлюз «Рупор» и векторный поиск": adr/ADR-04-models-rupor-vector-search.md
       - ADR-0N. Образец: adr/ADR-0N-template.md
   - Исследования:
       - Паспорт отчёта: research/index.md
