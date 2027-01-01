@@ -1414,7 +1414,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Служебные команды вне цикла
+        Дополнительные навыки
       
     </span>
   </a>
@@ -1422,7 +1422,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
         Архивные примеры
@@ -1491,12 +1491,6 @@
 <p>Пример: «Проведи стресс-тест черновика требования к псевдонимизации на входе. Найди неоднозначности и пограничные случаи, которые мешают написать критерии приёмки. Не меняй статус требования и не редактируй файлы».</p>
 </li>
 <li>
-<p><code>git-guardrails-claude-code</code> — настраивает хуки для Claude Code, чтобы блокировать опасные команды Git, например <code>push</code>, <code>reset --hard</code> и <code>branch -D</code>. Наличие навыка в меню DSH не означает, что эти хуки перехватывают команды самого DSH.</p>
-</li>
-<li>
-<p>Пример: «Покажи черновик конфигурации для отдельного эксперимента в Claude Code: какие операции блокировать, как проверить блокировку в тестовом репозитории и как отменить настройку. Не записывай конфигурацию и не запускай опасные команды».</p>
-</li>
-<li>
 <p><code>openspec</code> — входной навык для работы с OpenSpec. Выбирай его для вопросов о настройке и для правок <code>openspec/config.yaml</code>, даже если меняется только одно правило.</p>
 </li>
 <li>
@@ -1537,12 +1531,37 @@
 </li>
 <li>Пример: «Проверь готовность <code>&lt;change-id&gt;</code> к архивации: задачи закрыты, результаты проверок зафиксированы, приёмка подтверждена, статус синхронизации понятен. Перечисли замечания, если они есть. Архивируй только после моего подтверждения».</li>
 </ul>
-<h2 id="_3">Служебные команды вне цикла<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="_3">Дополнительные навыки<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>Кроме штатных <code>grill*</code> и <code>openspec*</code>, в проекте полезны следующие навыки.</p>
+<h3 id="_4">Сейчас и в ближайших работах<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
 <ul>
-<li><code>openspec</code> — использовать отдельно для настройки или правки <code>openspec/config.yaml</code>.</li>
-<li><code>git-guardrails-claude-code</code> — не участвует в цикле DSH; относится только к настройке хуков для Claude Code.</li>
+<li><code>domain-modeling</code> — уточняет термины, ведёт глоссарий и ADR; входит в <code>grill-with-docs</code>. Полезен при спорах об «аномалии», «эпизоде», «кейсе», ролях моделей и других терминах.</li>
+<li><code>research</code> — фоновое исследование по первичным источникам: сохраняет конспект со ссылками в Markdown. Для 3GPP/2G–4G, обзора моделей, датасетов, метрик и требований; место — <code>docs/research/</code>.</li>
+<li><code>writing-for-agents</code> — правка <code>AGENTS.md</code>, навыков и инструкций для агентов.</li>
+<li><code>perfect-docs</code> — аудит и развитие сайта документации: один факт — одно место, навигация, ссылки, примеры. Применять выборочно: часть навыка про библиотечный API к Зорведир не относится.</li>
+<li><code>prototype</code> — одноразовый прототип для проверки идеи, UI или схемы оценки моделей до закрепления в ADR или реализации.</li>
+<li><code>to-questionnaire</code> — опросник для инженеров-связистов, ИБ-специалистов и ML-экспертов, когда решение нельзя выяснить из репозитория.</li>
+<li><code>wizard</code> — интерактивная инструкция для действий, которые выполняет только человек: GitLab Runner, секреты, лабораторный стенд, GPU-окружение.</li>
+<li><code>software-factory</code> — терминология и принципы проектирования агентной/CI-автоматизации и LMOps-контура; не про архитектуру самой платформы.</li>
 </ul>
-<h2 id="_4">Архивные примеры<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h3 id="_5">Ситуативно<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>handoff</code> — краткая передача контекста следующему агенту через временный файл, когда сессия завершается.</li>
+<li><code>writing-fragments</code> → <code>writing-beats</code> → <code>writing-shape</code> — подготовка научной статьи или обзора: сырые фрагменты → композиция → текст. Для нормативных документов не нужны.</li>
+<li><code>retro</code> — ретроспектива сессии или этапа.</li>
+<li><code>teach</code> — вводное обучение участников.</li>
+</ul>
+<h3 id="_6">После появления кода<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>tdd</code> — разработка через тестирование Python-модулей.</li>
+<li><code>code-review</code> — ревью изменений по осям Standards и Spec; Spec можно брать из OpenSpec change.</li>
+<li><code>diagnosing-bugs</code> — воспроизводимая диагностика сложных дефектов и регрессий.</li>
+<li><code>codebase-design</code> — проектирование «глубоких» модулей и границ.</li>
+<li><code>improve-codebase-architecture</code> — поиск возможностей углубления архитектуры по коду.</li>
+<li><code>pr</code> — описание Pull Request после появления кода и PR-процесса.</li>
+</ul>
+<p>Для реализации использовать <code>openspec-apply-change</code>, а не <code>implement</code> или <code>implement-spec</code>: они вводят альтернативный порядок работы.</p>
+<h2 id="_7">Архивные примеры<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
 <p>В <code>openspec/changes/archive/</code> уже есть завершённые циклы: <code>2026-12-27-quality-constraint-traceability</code>,
 <code>2026-12-27-saas-container-boundaries</code>, <code>2026-12-30-api-events-adr-03</code>, <code>2026-12-31-ml-models-adr-04</code>.</p>
 <h2 id="skillsmd-skillmd">Когда понадобится <code>SKILLS.md</code> / <code>SKILL.md</code><a class="headerlink" href="#skillsmd-skillmd" title="Permanent link">&para;</a></h2>
@@ -1580,7 +1599,7 @@
     <span class="md-icon" title="Последнее обновление">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1 января 2027 г. 08:43:21 UTC">1 января 2027 г.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1 января 2027 г. 12:23:41 UTC">1 января 2027 г.</span>
   </span>
 
     
