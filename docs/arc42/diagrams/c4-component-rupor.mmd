@@ -1,0 +1,28 @@
+C4Component
+    title Уровень 3: C4 Component — Рупор
+
+    Container(cases, "Заумь", "Python (кандидат)", "Обогащение и LLM-объяснение")
+    Container(detector, "Клин", "Python и ML-библиотеки (кандидаты)", "Модели обнаружения")
+    Container(operator, "Стриж", "API/CLI и веб-панель (кандидаты)", "Выбор активной модели")
+    System_Ext(llm_providers, "LLM-провайдеры", "Облачные или локальные; только обезличенные агрегированные фрагменты")
+
+    Container_Boundary(rupor, "Рупор") {
+        Component(catalog, "Каталог и конфигурация моделей", "Стек не выбран", "Допущенный MLOps пул; активные модели/версии/параметры")
+        Component(router, "Маршрутизатор LLM", "Стек не выбран", "Маршрутизирует LLM локально/по API по характеристикам, доступности и качеству; ограничивает частоту и бюджет LLM-вызовов")
+        Component(embedding, "Локальный embedding-адаптер", "Стек не выбран", "Предоставляет локальную embedding-модель; наружу не передаёт")
+        Component(external, "Адаптеры внешних LLM", "Стек не выбран", "Передают только обезличенные агрегированные фрагменты")
+    }
+
+    Rel(operator, catalog, "Запрашивает каталог и выбирает активные модели", "HTTPS API")
+    Rel(catalog, operator, "Возвращает каталог и результат выбора", "HTTPS API")
+    Rel(catalog, router, "Передаёт активную LLM и маршрут", "внутренний API")
+    Rel(detector, catalog, "Запрашивает активную модель обнаружения и параметры", "HTTPS/RPC")
+    Rel(catalog, detector, "Возвращает конфигурацию активной модели", "HTTPS/RPC")
+    Rel(cases, router, "Передаёт запрос LLM", "HTTPS/RPC")
+    Rel(router, cases, "Возвращает ответ модели", "HTTPS/RPC")
+    Rel(cases, embedding, "Запрашивает эмбеддинг", "HTTPS/RPC")
+    Rel(embedding, cases, "Возвращает эмбеддинг", "HTTPS/RPC")
+    Rel(router, external, "Передаёт LLM-запрос", "внутренний API")
+    Rel(external, router, "Возвращает ответ модели", "внутренний API")
+    Rel(external, llm_providers, "Передаёт обезличенные фрагменты", "HTTPS API")
+    Rel(llm_providers, external, "Возвращает JSON-ответ", "HTTPS API")

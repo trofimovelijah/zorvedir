@@ -21,6 +21,13 @@ docs/
 │   └── diagrams/                         # Mermaid- и drawio-исходники диаграмм
 │       ├── c4-context.mmd
 │       ├── c4-containers.mmd
+│       ├── c4-component-kragg.mmd
+│       ├── c4-component-proun.mmd
+│       ├── c4-component-klin.mmd
+│       ├── c4-component-zaum.mmd
+│       ├── c4-component-strizh.mmd
+│       ├── c4-component-tirven.mmd
+│       ├── c4-component-rupor.mmd
 │       └── zorvedir-c4.drawio
 ├── adr/                      # записи об архитектурных решениях
 │   ├── README.md             # статусы ADR и правила оформления
