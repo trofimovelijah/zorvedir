@@ -45,7 +45,7 @@
 
 После появления кода: `tdd`, `code-review`, `diagnosing-bugs`, `codebase-design`, `improve-codebase-architecture`, `pr` (подготовка описания Pull Request).
 
-Навыки `implement`, `implement-spec`, `to-spec`, `to-tickets`, `triage`, `wayfinder`, `loop-me` не использовать вместо OpenSpec-цикла: они задают параллельный порядок работы и/или требуют issue tracker. Вендорные навыки в `.agents/skills/` не редактировать; проектные правила — в этом файле и `openspec/config.yaml`.
+Подключать только перечисленные выше навыки; для реализации использовать OpenSpec-цикл. Вендорные навыки в `.agents/skills/` не редактировать; проектные правила — в этом файле и `openspec/config.yaml`.
 
 ## MLOps и оценка моделей
 
