@@ -39,9 +39,11 @@
 - `wizard` — инструкция для шагов, которые выполняет только человек: настройка GitLab CI, секреты, стенд.
 - `software-factory` — проектирование CI/LMOps- и агентной автоматизации.
 - `handoff` — передача незавершённой длинной работы новому агенту.
+- `retro` — ретроспектива завершённого этапа или сессии.
+- `wait-what` — переформулировать непонятное сообщение.
 - `writing-fragments`, `writing-beats`, `writing-shape` — подготовка научных или публичных текстов, не нормативных документов.
 
-После появления кода: `tdd`, `code-review`, `diagnosing-bugs`, `codebase-design`, `improve-codebase-architecture`.
+После появления кода: `tdd`, `code-review`, `diagnosing-bugs`, `codebase-design`, `improve-codebase-architecture`, `pr` (подготовка описания Pull Request).
 
 Навыки `implement`, `implement-spec`, `to-spec`, `to-tickets`, `triage`, `wayfinder`, `loop-me` не использовать вместо OpenSpec-цикла: они задают параллельный порядок работы и/или требуют issue tracker. Вендорные навыки в `.agents/skills/` не редактировать; проектные правила — в этом файле и `openspec/config.yaml`.
 
