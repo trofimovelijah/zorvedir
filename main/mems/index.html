@@ -23,7 +23,7 @@
     
     
       
-        <title>Команды для работы с агентом - Zorvedir - детектор аномалий</title>
+        <title>Личная памятка по SDD: команды и последовательность - Zorvedir - детектор аномалий</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#_1" class="md-skip">
+        <a href="#sdd" class="md-skip">
           Перейти к содержанию
         </a>
       
@@ -113,7 +113,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Команды для работы с агентом
+              Личная памятка по SDD: команды и последовательность
             
           </span>
         </div>
@@ -1371,6 +1371,80 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sdd_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Диаграмма последовательности SDD
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Диаграмма активности
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Навыки и команды
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Служебные команды вне цикла
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Архивные примеры
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#skillsmd-skillmd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Когда понадобится SKILLS.md / SKILL.md
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -1386,7 +1460,19 @@
 
 
 
-<h1 id="_1">Команды для работы с агентом<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h1 id="sdd">Личная памятка по SDD: команды и последовательность<a class="headerlink" href="#sdd" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>Визуальная шпаргалка для владельца проекта. Нормативные правила для агентов — <code>AGENTS.md</code>;
+для OpenSpec дополнительно действует <code>openspec/config.yaml</code>. При расхождении приоритет у них.</p>
+</blockquote>
+<h2 id="sdd_1">Диаграмма последовательности SDD<a class="headerlink" href="#sdd_1" title="Permanent link">&para;</a></h2>
+<p><img alt="Mermaid Diagram" src="../assets/mermaid/mems_mermaid_0_5396d214.svg" /></p>
+<p><code>openspec-sync-specs</code> опционален. После приёмки агент явно сообщает, есть ли capability-дельты
+и нужен ли выбор — выполнить sync или пропустить. При <code>skip_specs: true</code> sync не требуется.</p>
+<h2 id="_1">Диаграмма активности<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>Ниже — та же SDD-последовательность в виде диаграммы активности. Она дублирует диаграмму последовательности выше, но ветвления и возвраты могут читаться проще.</p>
+<p><img alt="Mermaid Diagram" src="../assets/mermaid/mems_mermaid_1_f0f1397d.svg" /></p>
+<h2 id="_2">Навыки и команды<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>grill-me</code> — запускает интервью, чтобы проверить план или архитектурную идею до её согласования. Подходит, когда есть конкретная гипотеза и нужно разобрать её слабые места по одному вопросу за раз.</li>
 <li>
@@ -1417,70 +1503,63 @@
 <p>Пример: «Предложи правку <code>openspec/config.yaml</code>: в задачах реализации указывать ID требования и ссылку на согласованный раздел arc42 или ADR, если он применим. Покажи diff без записи в файл».</p>
 </li>
 <li>
-<p><code>openspec-explore</code> — исследует идею или проблему и помогает уточнить требования до оформления изменения. В отличие от гриллинга, который проверяет твою позицию серией вопросов, здесь можно попросить агента изучить материалы и сопоставить варианты. Реализацию на этом шаге не запускай.</p>
+<p><code>openspec-explore</code> — опциональный инструмент для отдельного разведочного запроса вне основного SDD-цикла: он помогает изучить материалы и сопоставить варианты, не заменяя <code>grill*</code>. Реализацию на этом шаге не запускай.</p>
 </li>
 <li>
 <p>Пример: «Сравни для локального MVP два варианта: объяснение аномалии по запросу оператора и фоновая генерация объяснения. Укажи, что уже определено в документации, а что остаётся открытым. Не создавай change и не меняй файлы».</p>
 </li>
 <li>
-<p><code>openspec-propose</code> — создаёт новый change, то есть отдельный пакет планируемого изменения, и формирует его артефакты за один шаг: предложение, проектные решения, дельты спецификаций и задачи. Готовый пакет — черновик для ревью, а не разрешение на реализацию.</p>
+<p><code>openspec-propose</code> — создаёт новый change, то есть отдельный пакет планируемого изменения: <code>proposal</code>, <code>design</code>, дельты спецификаций (если нужно) и <code>tasks</code>. Готовый пакет — черновик для ревью, а не разрешение на реализацию.</p>
 </li>
 <li>
-<p>Пример: «Создай change <code>explain-anomaly-on-demand</code> по согласованному требованию: оператор может запросить объяснение уже обнаруженной аномалии. Добавь сценарий недоступности LLM и задачи с критериями приёмки. Ограничь запись каталогом этого change, код не меняй».</p>
+<p>Пример: «Создай change <code>&lt;change-id&gt;</code> по согласованному требованию: оператор может запросить объяснение уже обнаруженной аномалии. Добавь сценарий недоступности LLM и задачи с критериями приёмки. Ограничь запись каталогом этого change, код не меняй».</p>
 </li>
 <li>
 <p><code>openspec-update-change</code> — обновляет уже созданный change и приводит связанные артефакты в соответствие друг с другом. Используй, если после ревью поменялись границы или критерии приёмки, а отдельное изменение создавать не нужно.</p>
 </li>
 <li>
-<p>Пример: «Обнови <code>explain-anomaly-on-demand</code>: фоновая генерация не входит в этот change. Проверь согласованность proposal, design, дельт спецификаций и задач. Покажи diff; код и основные спецификации не меняй».</p>
+<p>Пример: «Обнови <code>&lt;change-id&gt;</code>: фоновая генерация не входит в этот change. Проверь согласованность proposal, design, дельт спецификаций и задач. Покажи diff; код и основные спецификации не меняй».</p>
 </li>
 <li>
 <p><code>openspec-apply-change</code> — реализует задачи из выбранного change. В <code>zorvedir</code> запускай после ревью артефактов и явного разрешения на реализацию; ограничивай запуск конкретным срезом.</p>
 </li>
 <li>
-<p>Пример: «В change <code>explain-anomaly-on-demand</code> реализуй только задачу обработки недоступности LLM. Используй синтетические данные, не меняй быстрый контур обнаружения. Запусти относящиеся к задаче тесты и покажи diff, результаты и оставшиеся пункты».</p>
+<p>Пример: «В change <code>&lt;change-id&gt;</code> реализуй только задачу обработки недоступности LLM. Используй синтетические данные, не меняй быстрый контур обнаружения. Запусти относящиеся к задаче проверки и покажи diff, результаты и оставшиеся пункты».</p>
 </li>
 <li>
-<p><code>openspec-sync-specs</code> — переносит дельты выбранного change в основные спецификации OpenSpec. Дельта описывает, что добавляется, меняется или удаляется; синхронизация обновляет основную спецификацию, но не закрывает change. Это не синхронизация с arc42 или ADR.</p>
+<p><code>openspec-sync-specs</code> — опционально переносит дельты выбранного change в основные спецификации OpenSpec. Дельта описывает, что добавляется, меняется или удаляется; синхронизация обновляет основную спецификацию, но не закрывает change. Это не синхронизация с arc42 или ADR. Решение о выполнении sync принимает человек после приёмки.</p>
 </li>
 <li>
-<p>Пример: «Покажи, как дельты <code>explain-anomaly-on-demand</code> изменят <code>openspec/specs/</code>. Проверь соответствие согласованному требованию. При расхождении с arc42 или ADR остановись и опиши конфликт; ничего не записывай до подтверждения».</p>
+<p>Пример: «Покажи, как дельты <code>&lt;change-id&gt;</code> изменят <code>openspec/specs/</code>. Проверь соответствие согласованному требованию. При расхождении с arc42 или ADR остановись и опиши конфликт; ничего не записывай до подтверждения».</p>
 </li>
 <li>
-<p><code>openspec-archive-change</code> — завершает работу с принятым change и переносит его в архив. Архивирование не заменяет ревью diff, запуск тестов или приёмку; перед ним отдельно проверь статус синхронизации дельт.</p>
+<p><code>openspec-archive-change</code> — завершает работу с принятым change и переносит его в архив. Архивирование не заменяет ревью diff, запуск проверок или приёмку; перед ним отдельно проверь статус синхронизации дельт и явно предложи человеку выбор по sync, если он применим.</p>
 </li>
-<li>Пример: «Проверь готовность <code>explain-anomaly-on-demand</code> к архивации: задачи закрыты, результаты тестов зафиксированы, приёмка подтверждена, статус синхронизации понятен. Перечисли замечания, если они есть. Архивируй только после моего подтверждения».</li>
+<li>Пример: «Проверь готовность <code>&lt;change-id&gt;</code> к архивации: задачи закрыты, результаты проверок зафиксированы, приёмка подтверждена, статус синхронизации понятен. Перечисли замечания, если они есть. Архивируй только после моего подтверждения».</li>
 </ul>
-<h1 id="grill-openspec">Процесс работы с агентом: <code>grill*</code> + <code>OpenSpec</code><a class="headerlink" href="#grill-openspec" title="Permanent link">&para;</a></h1>
-<p>В проекте <code>zorvedir</code> этап исследования (<code>openspec-explore</code>) замещён навыками <code>grill*</code>.</p>
-<p><img alt="Mermaid Diagram" src="../assets/mermaid/mems_mermaid_0_f2259d18.svg" /></p>
-<h2 id="_2">Пошаговая последовательность<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<ol>
-<li><strong>Старт задачи</strong> — сформулировать проблему, ID требования (<code>FR/NFR/ORG-*</code>) или вопрос из <code>question.md</code>.</li>
-<li><strong>Этап исследования (вместо <code>openspec-explore</code>)</strong>:</li>
-<li><code>grill-me</code> — если нужно прояснить идею или границы MVP/SaaS.</li>
-<li><code>grill-with-docs</code> — если нужно свериться с <code>docs/arc42/</code>, <code>docs/adr/</code> и глоссарием.</li>
-<li><code>grilling</code> — если нужно проверить уже готовый черновик требования или контракта.</li>
-<li><strong>Точка передачи контекста</strong> — попросить агента выдать краткую сводку решений, допущений и ограничений.</li>
-<li><strong>Шлюз «Документация»</strong> — если затронута архитектура, термин или требование, зафиксировать решение в <code>docs/</code> до запуска кода.</li>
-<li><strong>Планирование (<code>openspec-propose</code>)</strong> — передать сводку решений агенту, чтобы он создал пакет change (<code>proposal</code>, <code>design</code>, дельта-спеки, <code>tasks</code>). Код на этом шаге не меняется.</li>
-<li><strong>Шлюз «Ревью плана»</strong>:</li>
-<li>есть замечания → <code>openspec-update-change</code> → повторное ревью;</li>
-<li>согласовано → переход к реализации.</li>
-<li><strong>Реализация (<code>openspec-apply-change</code>)</strong> — выполнить конкретный срез из <code>tasks</code> на синтетических данных, получить <code>diff</code> и вывод тестов.</li>
-<li><strong>Шлюз «Ревью результата»</strong>:</li>
-<li>найден дефект в коде → возврат в <code>openspec-apply-change</code>;</li>
-<li>изменился план или границы → возврат в <code>openspec-update-change</code>;</li>
-<li>всё принято → переход к закрытию.</li>
-<li><strong>Закрытие</strong>:</li>
-<li><code>openspec-sync-specs</code> — обновить основные спецификации <code>openspec/specs/</code> (не заменяет обновление <code>docs/arc42/</code> и <code>docs/adr/</code>).</li>
-<li><code>openspec-archive-change</code> — перенести change в архив после подтверждения приёмки.</li>
-</ol>
 <h2 id="_3">Служебные команды вне цикла<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>openspec</code> — использовать отдельно для настройки или правки <code>openspec/config.yaml</code>.</li>
 <li><code>git-guardrails-claude-code</code> — не участвует в цикле DSH; относится только к настройке хуков для Claude Code.</li>
 </ul>
+<h2 id="_4">Архивные примеры<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>В <code>openspec/changes/archive/</code> уже есть завершённые циклы: <code>2026-12-27-quality-constraint-traceability</code>,
+<code>2026-12-27-saas-container-boundaries</code>, <code>2026-12-30-api-events-adr-03</code>, <code>2026-12-31-ml-models-adr-04</code>.</p>
+<h2 id="skillsmd-skillmd">Когда понадобится <code>SKILLS.md</code> / <code>SKILL.md</code><a class="headerlink" href="#skillsmd-skillmd" title="Permanent link">&para;</a></h2>
+<p>Отдельный корневой <code>SKILLS.md</code> сейчас не нужен: маршрутизация навыков уже есть в <code>AGENTS.md</code>,
+а личная визуальная памятка — в этом файле.</p>
+<p><code>SKILLS.md</code> понадобится, когда:</p>
+<ul>
+<li>появится несколько проектных повторяемых навыков и потребуется единый индекс «когда какой вызывать»;</li>
+<li>правила начнут делиться по ролям или этапам так, что ссылок из <code>AGENTS.md</code> уже недостаточно.</li>
+</ul>
+<p>Отдельный <code>SKILL.md</code> понадобится, когда появится конкретный проектный навык с собственным чек-листом —
+например, «оценить модель по <code>ORG-WRK-*</code>» или «проверить документационный change». Такой файл должен
+лежать как <code>.agents/skills/&lt;имя&gt;/SKILL.md</code>; проектные правила не следует вносить в вендорные навыки
+из <code>skills-lock.json</code>.</p>
+<p>Для отдельных подпроектов или модулей при необходимости лучше добавлять локальный <code>AGENTS.md</code>
+в их директорию — он действует ближе к месту работы. Локальный <code>SKILLS.md</code> в директории имеет смысл
+только как человекочитаемый индекс локальных навыков, а не как средство их автообнаружения.</p>
 
 
 
@@ -1501,7 +1580,7 @@
     <span class="md-icon" title="Последнее обновление">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="26 декабря 2026 г. 20:00:27 UTC">26 декабря 2026 г.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1 января 2027 г. 08:43:21 UTC">1 января 2027 г.</span>
   </span>
 
     
