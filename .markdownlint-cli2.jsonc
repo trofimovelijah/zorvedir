@@ -17,5 +17,5 @@
     "MD051": false,
     "MD060": false
   },
-  "globs": ["docs/**/*.md"]
+  "globs": ["docs/**/*.md", "AGENTS.md"]
 }

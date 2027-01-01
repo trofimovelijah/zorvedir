@@ -1,9 +1,9 @@
 <type>(<scope>): <краткое описание>
 
 # type: feat | fix | docs | test | chore | refactor
-# scope: openspec | specs | adr | arc42 | glossary | research | <имя модуля>
+# scope: openspec | specs | adr | arc42 | glossary | research | agents | mems | <имя модуля>
 
-OpenSpec-Change: 
-OpenSpec-Stage: propose | update | apply | sync | archive
-Req: 
-ADR: 
+OpenSpec-Change: <change-id | N/A>
+OpenSpec-Stage: <propose | update | apply | sync | archive | N/A>
+Req: <FR/NFR/ORG-...; несколько ID через запятую или N/A>
+ADR: <ADR-NN или N/A>

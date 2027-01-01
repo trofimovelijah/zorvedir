@@ -2,40 +2,30 @@ schema: spec-driven
 skillsScope: project
 
 context: |
-  Проект «Зорведир-Стриж» (2G/4G радиосигналы, детектирование аномалий, SaaS-цель / локальный MVP).
-  Источник истины по архитектуре: docs/arc42/, docs/adr/, глоссарий.
-  Исследование и уточнение требований выполняются через grill* (grill-me / grill-with-docs / grilling);
-  openspec-explore не используется.
-  В каждом change обязательно указывать ID требования (FR/NFR/ORG-*) и ссылки на arc42/ADR.
+  Проект «Зорведир-Стриж»: детектирование аномалий в радиосигналах 2G/4G; целевая SaaS-платформа,
+  локальный MVP.
+  Источник истины: docs/arc42/, docs/adr/, docs/arc42/12-glossary.md.
+  Рабочий процесс и правила для агентов: AGENTS.md.
+  В каждом change указывать ID требования (FR/NFR/ORG-*) с фактическим статусом и ссылки на arc42/ADR.
+  ORG-WRK-* — требования к организации работ и оценке моделей; не заменяют FR/NFR.
+  Статус draft не является согласованным решением.
   Реальные логи, pcap, IMSI, MSISDN, IMEI, IP, TEID, геолокация и секреты запрещены.
 
-# Project context (optional)
-# Add only constraints that should guide OpenSpec artifacts and workflows.
-# Include constraints an agent cannot infer by reading the code.
-# Keep general project documentation and discoverable codebase facts out.
-# Example:
-#   context: |
-#     Designs and tasks must cover Windows, macOS, and Linux
-#     Write all artifacts in Spanish
+rules:
+  proposal:
+    - "Указать ID требований (FR/NFR/ORG-*) с фактическими статусами и ссылки на разделы docs/arc42 или docs/adr."
+    - "Явно перечислить, что входит в изменение и что не входит."
+    - "Для документационного или организационного изменения обосновать `skip_specs: true`; для изменения поведения продукта предусмотреть дельты capability-спек."
+  design:
+    - "Зафиксировать выбранное решение, альтернативы, риски и открытые вопросы."
+  tasks:
+    - "Каждая задача содержит проверяемое условие «Проверка: …»."
+    - "Включить в задачи обновление docs/arc42, docs/adr или глоссария, если решение их меняет."
 
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always state what is out of scope
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
-
-# Per-operation guidance (optional)
-# Add advisory guidance for how apply and archive work should be conducted.
-# This is separate from artifact rules above.
-# Example:
-#   operations:
-#     apply:
-#       guidance:
-#         - Keep test summaries concise
-#     archive:
-#       guidance:
-#         - Summarize the archive outcome before finishing
+operations:
+  apply:
+    guidance:
+      - "Выполнять только согласованный срез tasks; показывать diff и результаты проверок."
+  archive:
+    guidance:
+      - "Перед архивацией явно сообщить человеку, есть ли capability-дельты и нужен ли ему выбор sync; архивировать после приёмки."
