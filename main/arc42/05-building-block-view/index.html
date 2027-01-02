@@ -1104,6 +1104,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../adr/ADR-05-mvp-adaptation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-05. Адаптация MVP и развёртывание
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../adr/ADR-0N-template/" class="md-nav__link">
         
   
@@ -1537,7 +1565,7 @@
 <th>Блок</th>
 <th>Ответственность</th>
 <th>Интерфейсы</th>
-<th>Технологии (кандидаты)</th>
+<th>Технологии (ADR-05 / кандидаты)</th>
 </tr>
 </thead>
 <tbody>
@@ -1551,7 +1579,7 @@
 <td>Угзар</td>
 <td>Обеспечивает очередь с сохранением порядка, сглаживанием всплесков, повторной обработкой и защитой от потерь; при перегрузке — управляемую деградацию (<code>FR-ING-003</code>, <code>FR-ING-004</code>, <code>NFR-REL-002</code>).</td>
 <td>Публикация и потребление событий; очередь сообщений.</td>
-<td>NATS JetStream / Kafka / Redis Streams / RabbitMQ (не выбран; факторы сравнения — ADR-02).</td>
+<td>NATS JetStream; запасной вариант — RabbitMQ (ADR-05).</td>
 </tr>
 <tr>
 <td>ПРОУН</td>
@@ -1563,7 +1591,7 @@
 <td>Грудар</td>
 <td>Раздельно хранит нормализованные события и признаки, историю и базовые линии (<code>FR-ING-005</code>).</td>
 <td>Запись и чтение сервисами нормализации и детектирования.</td>
-<td>SQL/аналитическая СУБД: PostgreSQL, TimescaleDB, ClickHouse (кандидаты).</td>
+<td>PostgreSQL; TimescaleDB/ClickHouse — после нагрузочной проверки (ADR-05).</td>
 </tr>
 <tr>
 <td>Клин</td>
@@ -1581,7 +1609,7 @@
 <td>Рупор</td>
 <td>Единая точка управления моделями и шлюз: каталог и активные модели/параметры, маршрутизация LLM локально/по API, локальная embedding-модель; не исполняет модели обнаружения (<code>FR-ENR-007</code>–<code>FR-ENR-009</code>, <code>FR-OPS-005</code>, <code>NFR-REL-001</code>, <code>NFR-REL-002</code>).</td>
 <td>Внутренний API каталога/выбора/конфигурации; API LLM/embedding; HTTPS API к LLM-провайдерам (облачным или локальным; JSON-запрос/ответ); локальные модели.</td>
-<td>LiteLLM-подобный коннектор или собственный шлюз; хранилище каталога/конфигурации не выбрано (кандидаты).</td>
+<td>LiteLLM-подобный коннектор или собственный шлюз (не выбран); каталог/конфигурация — файл в MVP / PostgreSQL в целевом контуре (ADR-05).</td>
 </tr>
 <tr>
 <td>Стриж</td>
@@ -1599,23 +1627,23 @@
 <td>Гласил</td>
 <td>Хранит кейсы, алерты и обратную связь (<code>FR-ING-005</code>, <code>FR-OPS-001</code>, <code>FR-OPS-004</code>).</td>
 <td>Запись и чтение сервисом кейсов и обогащения.</td>
-<td>SQL-СУБД: PostgreSQL, SQLite (кандидаты).</td>
+<td>PostgreSQL (ADR-05).</td>
 </tr>
 <tr>
 <td>Мирил</td>
 <td>Локальный общий слой: хранит эмбеддинги и метаданные, выполняет поиск ближайших соседей; запись — «Обогащение», опциональное чтение/поиск — Клин (<code>FR-ENR-003</code>, <code>FR-ENR-004</code>, <code>FR-DET-008</code>).</td>
 <td>Запись эмбеддингов; поиск по векторному расстоянию.</td>
-<td>Qdrant, pgvector, SQLite-VSS (кандидаты).</td>
+<td>Qdrant (ADR-05).</td>
 </tr>
 <tr>
 <td>Хранил</td>
 <td>Хранит журнал решений и доступа (<code>NFR-AUD-002</code>).</td>
 <td>Запись журнала; доступ для аудита.</td>
-<td>Технология не выбрана.</td>
+<td>PostgreSQL (ADR-05).</td>
 </tr>
 </tbody>
 </table>
-<p>Технологии указаны как кандидаты и не зафиксированы; Python — ограничение для MVP (<code>CON-TEC-003</code>), для целевой платформы язык не выбран. Выбор брокера и СУБД относится к интеграционным решениям (ADR-03) и адаптации MVP.</p>
+<p>Технологии MVP и основные решения зафиксированы в <a href="../../adr/ADR-05-mvp-adaptation/">ADR-05</a>; не выбранные ADR-05 технологии остаются кандидатами. Python — ограничение для MVP (<code>CON-TEC-003</code>), для целевой платформы язык не выбран.</p>
 <h3 id="_1">Имена контейнеров<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -1984,7 +2012,7 @@
     <span class="md-icon" title="Последнее обновление">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="1 января 2027 г. 15:28:12 UTC">1 января 2027 г.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2 января 2027 г. 20:07:40 UTC">2 января 2027 г.</span>
   </span>
 
     
